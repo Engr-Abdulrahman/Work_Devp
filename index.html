@@ -47,7 +47,7 @@
         overflow-x: hidden;
     }
 
-    /* ===== الخلفية ===== */
+    /* ===== الخلفية (مبسطة لأداء أفضل) ===== */
     .bg-aurora {
         position: fixed;
         inset: 0;
@@ -56,34 +56,18 @@
         background:
             radial-gradient(circle at 15% 5%, #060a12 0%, transparent 45%),
             radial-gradient(circle at 85% 95%, #0a0714 0%, transparent 45%),
-            radial-gradient(circle at 50% 45%, #020409 0%, transparent 72%),
             linear-gradient(165deg, var(--bg-1), var(--bg-2));
     }
-    .bg-aurora::before,
-    .bg-aurora::after {
+    .bg-aurora::before {
         content: '';
         position: absolute;
-        width: 60vmax;
-        height: 60vmax;
+        width: 55vmax;
+        height: 55vmax;
         border-radius: 50%;
-        filter: blur(160px);
-        opacity: 0.10;
-        animation: floatBlob 24s ease-in-out infinite alternate;
-    }
-    .bg-aurora::before {
         background: radial-gradient(circle, #142f52, transparent 60%);
-        top: -22vmax; right: -16vmax;
-    }
-    .bg-aurora::after {
-        background: radial-gradient(circle, #2a1a4a, transparent 60%);
-        bottom: -26vmax; left: -16vmax;
-        animation-delay: -8s;
-        opacity: 0.09;
-    }
-    @keyframes floatBlob {
-        0%   { transform: translate(0, 0) scale(1); }
-        50%  { transform: translate(-4vmax, 3vmax) scale(1.06); }
-        100% { transform: translate(3vmax, -2vmax) scale(0.96); }
+        filter: blur(120px);
+        opacity: 0.10;
+        top: -20vmax; right: -14vmax;
     }
 
     /* ===== الهيدر ===== */
@@ -91,15 +75,15 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        background: rgba(2, 4, 8, 0.75);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        background: rgba(2, 4, 8, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         padding: 11px 16px;
         display: flex;
         align-items: center;
         gap: 10px;
         border-bottom: 1px solid var(--glass-border);
-        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
     }
     .app-header::after {
         content: '';
@@ -115,7 +99,6 @@
         display: flex; align-items: center; justify-content: center;
         background: linear-gradient(145deg, rgba(125,211,252,0.22), rgba(196,181,253,0.12));
         border: 1px solid rgba(125,211,252,0.38);
-        box-shadow: 0 0 0 1px rgba(196,181,253,0.15), inset 0 1px 0 rgba(255,255,255,0.14);
     }
     .app-header .brand svg { width: 22px; height: auto; }
     .app-header .brand svg path { fill: url(#logoGrad); }
@@ -139,23 +122,21 @@
     .welcome-card {
         position: relative;
         background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
         border: 1px solid var(--glass-border);
         border-radius: 18px;
         padding: 22px 18px;
         margin-bottom: 14px;
         text-align: center;
         overflow: hidden;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.09);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     }
     .welcome-card::before {
         content: '';
         position: absolute;
         inset: 0;
         background:
-            radial-gradient(circle at 50% 0%, rgba(125,211,252,0.14), transparent 62%),
-            radial-gradient(circle at 90% 100%, rgba(245,215,142,0.08), transparent 58%);
+            radial-gradient(circle at 50% 0%, rgba(125,211,252,0.12), transparent 62%),
+            radial-gradient(circle at 90% 100%, rgba(245,215,142,0.07), transparent 58%);
         pointer-events: none;
     }
     .welcome-card::after {
@@ -194,14 +175,12 @@
     .stat-card {
         position: relative;
         background: linear-gradient(150deg, rgba(255,255,255,0.06), rgba(255,255,255,0.016));
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
         border: 1px solid var(--glass-border);
         border-radius: 14px;
         padding: 14px 10px;
         text-align: center;
         overflow: hidden;
-        box-shadow: 0 10px 26px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
         transition: transform 0.2s ease;
     }
     .stat-card:hover { transform: translateY(-2px); }
@@ -232,41 +211,12 @@
     .stat-card.notstarted .stat-icon { background: var(--danger-bg); color: var(--danger); }
     .stat-card.notstarted .stat-num { color: var(--danger); }
 
-    /* ===== أدوات الفلترة ===== */
+    /* ===== أدوات الفلترة (بدون بحث) ===== */
     .toolbar {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
         margin-bottom: 14px;
-    }
-    .search-wrap {
-        position: relative;
-        flex: 1 1 220px;
-    }
-    .search-wrap i {
-        position: absolute;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--text-faint);
-        font-size: 14px;
-    }
-    .search-wrap input {
-        width: 100%;
-        background: rgba(255,255,255,0.05);
-        border: 1px solid var(--glass-border);
-        border-radius: 11px;
-        padding: 11px 36px 11px 12px;
-        color: var(--text);
-        font-family: inherit;
-        font-size: 14px;
-        outline: none;
-        transition: border-color 0.2s, background 0.2s;
-    }
-    .search-wrap input::placeholder { color: var(--text-faint); }
-    .search-wrap input:focus {
-        border-color: rgba(125,211,252,0.5);
-        background: rgba(125,211,252,0.06);
     }
     .filter-chips {
         display: flex;
@@ -303,19 +253,12 @@
     .license-card {
         position: relative;
         background: linear-gradient(150deg, rgba(255,255,255,0.06), rgba(255,255,255,0.016));
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
         border: 1px solid var(--glass-border);
         border-radius: 16px;
         padding: 16px;
         overflow: hidden;
-        box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+        box-shadow: 0 8px 22px rgba(0,0,0,0.4);
         transition: transform 0.2s ease, border-color 0.2s;
-        animation: cardIn 0.4s ease both;
-    }
-    @keyframes cardIn {
-        from { opacity: 0; transform: translateY(8px); }
-        to   { opacity: 1; transform: translateY(0); }
     }
     .license-card:hover { transform: translateY(-2px); }
 
@@ -463,7 +406,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .bg-aurora::before, .bg-aurora::after { animation: none; }
         .license-card { animation: none; }
     }
 </style>
@@ -526,12 +468,8 @@
         </div>
     </div>
 
-    <!-- أدوات الفلترة -->
+    <!-- أدوات الفلترة (بدون بحث) -->
     <div class="toolbar">
-        <div class="search-wrap">
-            <i class="fas fa-magnifying-glass"></i>
-            <input type="text" id="searchInput" placeholder="ابحث باسم العمل أو وصفه...">
-        </div>
         <div class="filter-chips">
             <button class="chip active" data-filter="all">الكل</button>
             <button class="chip" data-filter="done">تمت</button>
@@ -543,20 +481,22 @@
     <!-- قائمة الأعمال -->
     <div class="licenses-list" id="licensesList"></div>
 
-    <div class="foot-note">© شركة سكني للمقاولات</div>
+    <div class="foot-note">© شركة سكني للمقاولات — نظام متابعة الأعمال التطويرية</div>
 </div>
 
 <script>
-
-    
+/* ================================================================
+   بيانات الأعمال التطويرية
+   صيغة التواريخ: YYYY-MM-DD
+   ================================================================ */
 const WORKS = [
     {
         name: 'تطوير نظام إدارة المشاريع',
         desc: 'بناء نظام متكامل لإدارة المشاريع الإنشائية ومتابعة المراحل',
         status: 'progress',
         icon: 'fa-diagram-project',
-        startDate: '01/12/2026',
-        endDate: '30/06/2027',
+        startDate: '2026-12-01',
+        endDate: '2027-06-30',
         progress: 45
     },
     {
@@ -564,8 +504,8 @@ const WORKS = [
         desc: 'إعادة تصميم الموقع الإلكتروني وتحديث الهوية الرقمية',
         status: 'done',
         icon: 'fa-globe',
-        startDate: '01/12/2026',
-        endDate: '28/02/2027',
+        startDate: '2026-12-01',
+        endDate: '2027-02-28',
         progress: 100
     },
     {
@@ -573,8 +513,8 @@ const WORKS = [
         desc: 'تطوير تطبيق جوال للعملاء لمتابعة المشاريع والخدمات',
         status: 'notstarted',
         icon: 'fa-mobile-screen',
-        startDate: '01/03/2027',
-        endDate: '31/08/2027',
+        startDate: '2027-03-01',
+        endDate: '2027-08-31',
         progress: 0
     },
     {
@@ -582,8 +522,8 @@ const WORKS = [
         desc: 'تطوير نظام إدارة الموارد البشرية والرواتب',
         status: 'progress',
         icon: 'fa-users-gear',
-        startDate: '15/12/2026',
-        endDate: '15/05/2027',
+        startDate: '2026-12-15',
+        endDate: '2027-05-15',
         progress: 30
     },
     {
@@ -591,8 +531,8 @@ const WORKS = [
         desc: 'أتمتة دورة المستخلصات والمطالبات المالية',
         status: 'notstarted',
         icon: 'fa-file-invoice-dollar',
-        startDate: '01/04/2027',
-        endDate: '30/09/2027',
+        startDate: '2027-04-01',
+        endDate: '2027-09-30',
         progress: 0
     },
     {
@@ -600,8 +540,8 @@ const WORKS = [
         desc: 'بناء نظام لمتابعة المخزون والمشتريات في المستودعات',
         status: 'done',
         icon: 'fa-boxes-stacked',
-        startDate: '01/12/2026',
-        endDate: '31/03/2027',
+        startDate: '2026-12-01',
+        endDate: '2027-03-31',
         progress: 100
     },
     {
@@ -609,8 +549,8 @@ const WORKS = [
         desc: 'إنشاء لوحة معلومات تنفيذية لمتابعة مؤشرات الأداء',
         status: 'progress',
         icon: 'fa-chart-line',
-        startDate: '01/01/2027',
-        endDate: '30/06/2027',
+        startDate: '2027-01-01',
+        endDate: '2027-06-30',
         progress: 60
     },
     {
@@ -618,8 +558,8 @@ const WORKS = [
         desc: 'تطوير نظام لمتابعة العقود والالتزامات التعاقدية',
         status: 'notstarted',
         icon: 'fa-file-contract',
-        startDate: '01/05/2027',
-        endDate: '31/10/2027',
+        startDate: '2027-05-01',
+        endDate: '2027-10-31',
         progress: 0
     }
 ];
@@ -634,11 +574,11 @@ function escapeHtml(str) {
     );
 }
 
-// تحويل dd/mm/yyyy إلى Date
+// تحويل YYYY-MM-DD إلى Date
 function parseDate(str) {
-    const parts = String(str).split('/').map(Number);
+    const parts = String(str).split('-').map(Number);
     if (parts.length !== 3) return null;
-    return new Date(parts[2], parts[1] - 1, parts[0]);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
 }
 
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -657,7 +597,6 @@ function statusLabel(status) {
    الحالة
    ================================================================ */
 let currentFilter = 'all';
-let currentSearch = '';
 
 /* ================================================================
    رسم الإحصاءات
@@ -683,11 +622,6 @@ function renderList() {
 
     const filtered = WORKS.filter(w => {
         if (currentFilter !== 'all' && w.status !== currentFilter) return false;
-        if (currentSearch) {
-            const q = currentSearch.trim().toLowerCase();
-            const hay = (w.name + ' ' + w.desc).toLowerCase();
-            if (!hay.includes(q)) return false;
-        }
         return true;
     });
 
@@ -696,13 +630,13 @@ function renderList() {
             <div class="empty-state">
                 <i class="fas fa-folder-open"></i>
                 <div class="es-title">لا توجد نتائج مطابقة</div>
-                <div class="es-sub">جرّب تغيير الفلتر أو كلمة البحث</div>
+                <div class="es-sub">جرّب تغيير الفلتر</div>
             </div>
         `;
         return;
     }
 
-    container.innerHTML = filtered.map((w, idx) => {
+    container.innerHTML = filtered.map(w => {
         const status = w.status;
         const progress = Math.min(100, Math.max(0, Number(w.progress) || 0));
         const startObj = parseDate(w.startDate);
@@ -711,7 +645,7 @@ function renderList() {
         const endAr = endObj ? formatDateAr(endObj) : w.endDate;
 
         return `
-            <div class="license-card status-${status}" style="animation-delay:${idx * 0.04}s">
+            <div class="license-card status-${status}">
                 <div class="lc-head">
                     <div class="lc-title-wrap">
                         <div class="lc-icon"><i class="fas ${escapeHtml(w.icon)}"></i></div>
@@ -757,11 +691,6 @@ function bindEvents() {
             currentFilter = chip.dataset.filter;
             renderList();
         });
-    });
-
-    document.getElementById('searchInput').addEventListener('input', e => {
-        currentSearch = e.target.value;
-        renderList();
     });
 }
 

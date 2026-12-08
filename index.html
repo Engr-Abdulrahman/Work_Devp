@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>متابعة الأعمال التطويرية — شركة سكني للمقاولات</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%23070a12' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+    :root {
+        --bg-1: #010205;
+        --bg-2: #04060c;
+        --glass: rgba(255, 255, 255, 0.045);
+        --glass-border: rgba(255, 255, 255, 0.11);
+        --text: #f2f6fd;
+        --text-dim: #bcc8da;
+        --text-faint: #8593aa;
+        --accent-1: #7dd3fc;
+        --accent-2: #c4b5fd;
+        --accent-3: #6ee7b7;
+        --gold: #f5d78e;
+        --gold-dim: rgba(245, 215, 142, 0.35);
+        --danger: #fca5a5;
+        --danger-bg: rgba(252, 165, 165, 0.12);
+        --warn: #fcd34d;
+        --warn-bg: rgba(252, 211, 77, 0.12);
+        --safe: #6ee7b7;
+        --safe-bg: rgba(110, 231, 183, 0.10);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; }
+
+    body {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 400;
+        background: var(--bg-1);
+        direction: rtl;
+        color: var(--text);
+        line-height: 1.65;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* ===== الخلفية ===== */
+    .bg-aurora {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 15% 5%, #060a12 0%, transparent 45%),
+            radial-gradient(circle at 85% 95%, #0a0714 0%, transparent 45%),
+            radial-gradient(circle at 50% 45%, #020409 0%, transparent 72%),
+            linear-gradient(165deg, var(--bg-1), var(--bg-2));
+    }
+    .bg-aurora::before,
+    .bg-aurora::after {
+        content: '';
+        position: absolute;
+        width: 60vmax;
+        height: 60vmax;
+        border-radius: 50%;
+        filter: blur(160px);
+        opacity: 0.10;
+        animation: floatBlob 24s ease-in-out infinite alternate;
+    }
+    .bg-aurora::before {
+        background: radial-gradient(circle, #142f52, transparent 60%);
+        top: -22vmax; right: -16vmax;
+    }
+    .bg-aurora::after {
+        background: radial-gradient(circle, #2a1a4a, transparent 60%);
+        bottom: -26vmax; left: -16vmax;
+        animation-delay: -8s;
+        opacity: 0.09;
+    }
+    @keyframes floatBlob {
+        0%   { transform: translate(0, 0) scale(1); }
+        50%  { transform: translate(-4vmax, 3vmax) scale(1.06); }
+        100% { transform: translate(3vmax, -2vmax) scale(0.96); }
+    }
+
+    /* ===== الهيدر ===== */
+    .app-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(2, 4, 8, 0.75);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        padding: 11px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid var(--glass-border);
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+    }
+    .app-header::after {
+        content: '';
+        position: absolute;
+        bottom: -1px; right: 0;
+        width: 100%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(125,211,252,0.4), rgba(245,215,142,0.35), rgba(196,181,253,0.4), transparent);
+    }
+    .app-header .brand { display: flex; align-items: center; gap: 10px; }
+    .app-header .brand .logo-wrap {
+        width: 38px; height: 38px;
+        border-radius: 11px;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(145deg, rgba(125,211,252,0.22), rgba(196,181,253,0.12));
+        border: 1px solid rgba(125,211,252,0.38);
+        box-shadow: 0 0 0 1px rgba(196,181,253,0.15), inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+    .app-header .brand svg { width: 22px; height: auto; }
+    .app-header .brand svg path { fill: url(#logoGrad); }
+    .app-header .brand .brand-text {
+        font-size: 17px;
+        font-weight: 600;
+        background: linear-gradient(90deg, #7dd3fc, #c4b5fd);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.2px;
+    }
+
+    .app-content {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 14px 12px 34px;
+    }
+
+    /* ===== بطاقة الترحيب ===== */
+    .welcome-card {
+        position: relative;
+        background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 22px 18px;
+        margin-bottom: 14px;
+        text-align: center;
+        overflow: hidden;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.09);
+    }
+    .welcome-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(circle at 50% 0%, rgba(125,211,252,0.14), transparent 62%),
+            radial-gradient(circle at 90% 100%, rgba(245,215,142,0.08), transparent 58%);
+        pointer-events: none;
+    }
+    .welcome-card::after {
+        content: '';
+        position: absolute;
+        top: 0; right: 50%;
+        transform: translateX(50%);
+        width: 62%; height: 2px;
+        background: linear-gradient(90deg, transparent, #38bdf8, #f5d78e, #a78bfa, transparent);
+        border-radius: 2px;
+    }
+    .welcome-card .greet-title {
+        position: relative;
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+        background: linear-gradient(90deg, #7dd3fc, #f5d78e 55%, #c4b5fd);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .welcome-card .greet-sub {
+        position: relative;
+        font-size: 14px;
+        color: var(--text-dim);
+        margin-top: 6px;
+    }
+
+    /* ===== بطاقات الإحصاء ===== */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .stat-card {
+        position: relative;
+        background: linear-gradient(150deg, rgba(255,255,255,0.06), rgba(255,255,255,0.016));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 14px;
+        padding: 14px 10px;
+        text-align: center;
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+        transition: transform 0.2s ease;
+    }
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card .stat-icon {
+        width: 34px; height: 34px;
+        margin: 0 auto 6px;
+        border-radius: 9px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 15px;
+    }
+    .stat-card .stat-num {
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+    .stat-card .stat-label {
+        font-size: 11.5px;
+        color: var(--text-faint);
+        margin-top: 2px;
+        font-weight: 500;
+    }
+    .stat-card.total .stat-icon { background: rgba(125,211,252,0.15); color: var(--accent-1); }
+    .stat-card.total .stat-num { color: var(--accent-1); }
+    .stat-card.done .stat-icon { background: var(--safe-bg); color: var(--safe); }
+    .stat-card.done .stat-num { color: var(--safe); }
+    .stat-card.progress .stat-icon { background: var(--warn-bg); color: var(--warn); }
+    .stat-card.progress .stat-num { color: var(--warn); }
+    .stat-card.notstarted .stat-icon { background: var(--danger-bg); color: var(--danger); }
+    .stat-card.notstarted .stat-num { color: var(--danger); }
+
+    /* ===== أدوات الفلترة ===== */
+    .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    .search-wrap {
+        position: relative;
+        flex: 1 1 220px;
+    }
+    .search-wrap i {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-faint);
+        font-size: 14px;
+    }
+    .search-wrap input {
+        width: 100%;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 11px;
+        padding: 11px 36px 11px 12px;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s, background 0.2s;
+    }
+    .search-wrap input::placeholder { color: var(--text-faint); }
+    .search-wrap input:focus {
+        border-color: rgba(125,211,252,0.5);
+        background: rgba(125,211,252,0.06);
+    }
+    .filter-chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .chip {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--glass-border);
+        border-radius: 11px;
+        padding: 9px 13px;
+        color: var(--text-dim);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    .chip:hover { background: rgba(255,255,255,0.09); }
+    .chip.active {
+        background: linear-gradient(145deg, rgba(125,211,252,0.2), rgba(196,181,253,0.1));
+        border-color: rgba(125,211,252,0.45);
+        color: var(--accent-1);
+    }
+
+    /* ===== قائمة الأعمال ===== */
+    .licenses-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .license-card {
+        position: relative;
+        background: linear-gradient(150deg, rgba(255,255,255,0.06), rgba(255,255,255,0.016));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.07);
+        transition: transform 0.2s ease, border-color 0.2s;
+        animation: cardIn 0.4s ease both;
+    }
+    @keyframes cardIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .license-card:hover { transform: translateY(-2px); }
+
+    .license-card::before {
+        content: '';
+        position: absolute;
+        top: 0; right: 0;
+        width: 4px; height: 100%;
+        border-radius: 0 16px 16px 0;
+    }
+    .license-card.status-done::before { background: linear-gradient(180deg, var(--safe), transparent); }
+    .license-card.status-progress::before { background: linear-gradient(180deg, var(--warn), transparent); }
+    .license-card.status-notstarted::before { background: linear-gradient(180deg, var(--danger), transparent); }
+
+    .license-card .lc-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .license-card .lc-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+    }
+    .license-card .lc-icon {
+        width: 40px; height: 40px;
+        flex-shrink: 0;
+        border-radius: 11px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 17px;
+    }
+    .license-card.status-done .lc-icon { background: var(--safe-bg); color: var(--safe); }
+    .license-card.status-progress .lc-icon { background: var(--warn-bg); color: var(--warn); }
+    .license-card.status-notstarted .lc-icon { background: var(--danger-bg); color: var(--danger); }
+
+    .license-card .lc-name {
+        font-size: 16.5px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.4;
+    }
+    .license-card .lc-desc {
+        font-size: 12.5px;
+        color: var(--text-faint);
+        margin-top: 3px;
+        line-height: 1.5;
+    }
+
+    .license-card .lc-badge {
+        flex-shrink: 0;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 8px;
+        white-space: nowrap;
+    }
+    .license-card.status-done .lc-badge { background: var(--safe-bg); color: var(--safe); }
+    .license-card.status-progress .lc-badge { background: var(--warn-bg); color: var(--warn); }
+    .license-card.status-notstarted .lc-badge { background: var(--danger-bg); color: var(--danger); }
+
+    /* معلومات التواريخ + شريط التقدم */
+    .lc-bottom {
+        padding-top: 10px;
+        border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .lc-dates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        margin-bottom: 6px;
+    }
+    .lc-date-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--text-dim);
+    }
+    .lc-date-item i { color: var(--gold); font-size: 12px; }
+    .lc-date-item b { color: var(--text); font-weight: 600; }
+
+    /* شريط التقدم */
+    .lc-progress .prg-track {
+        height: 7px;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.07);
+        overflow: hidden;
+        position: relative;
+    }
+    .lc-progress .prg-fill {
+        height: 100%;
+        border-radius: 6px;
+        transition: width 0.6s ease;
+        position: relative;
+    }
+    .license-card.status-done .prg-fill { background: linear-gradient(90deg, #34d399, #6ee7b7); }
+    .license-card.status-progress .prg-fill { background: linear-gradient(90deg, #f59e0b, #fcd34d); }
+    .license-card.status-notstarted .prg-fill { background: linear-gradient(90deg, #ef4444, #fca5a5); }
+
+    /* حالة فارغة */
+    .empty-state {
+        text-align: center;
+        padding: 50px 20px;
+        color: var(--text-faint);
+    }
+    .empty-state i {
+        font-size: 42px;
+        margin-bottom: 14px;
+        opacity: 0.5;
+    }
+    .empty-state .es-title {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text-dim);
+        margin-bottom: 4px;
+    }
+    .empty-state .es-sub { font-size: 13px; }
+
+    .foot-note {
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-faint);
+        padding: 22px 14px 4px;
+        font-weight: 400;
+    }
+
+    /* ===== التجاوب ===== */
+    @media (max-width: 640px) {
+        .app-content { padding: 10px 9px 26px; }
+        .welcome-card { padding: 18px 12px; border-radius: 16px; margin-bottom: 12px; }
+        .welcome-card .greet-title { font-size: 23px; }
+        .welcome-card .greet-sub { font-size: 12.5px; }
+        .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .stat-card { padding: 12px 8px; }
+        .stat-card .stat-num { font-size: 22px; }
+        .app-header .brand .brand-text { font-size: 15px; }
+        .license-card { padding: 13px; border-radius: 14px; }
+        .license-card .lc-name { font-size: 15px; }
+        .filter-chips { width: 100%; }
+        .chip { flex: 1; text-align: center; padding: 9px 6px; font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bg-aurora::before, .bg-aurora::after { animation: none; }
+        .license-card { animation: none; }
+    }
+</style>
+</head>
+<body>
+
+<div class="bg-aurora"></div>
+
+<!-- ===== الهيدر ===== -->
+<div class="app-header">
+    <div class="brand">
+        <div class="logo-wrap">
+            <svg viewBox="60 60 250 300" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#7dd3fc" />
+                        <stop offset="100%" stop-color="#c4b5fd" />
+                    </linearGradient>
+                </defs>
+                <path d="M70 260 L118 230 L118 340 L70 340 Z" />
+                <path d="M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z" />
+                <path d="M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z" />
+                <path d="M274 248 L292 266 L292 340 L274 340 Z" />
+            </svg>
+        </div>
+        <div class="brand-text">شركة سكني للمقاولات</div>
+    </div>
+</div>
+
+<!-- ===== المحتوى ===== -->
+<div class="app-content">
+
+    <!-- بطاقة الترحيب -->
+    <div class="welcome-card">
+        <div class="greet-title">متابعة الأعمال التطويرية</div>
+        <div class="greet-sub">الأعمال التطويرية بدءاً من ديسمبر 2026م</div>
+    </div>
+
+    <!-- الإحصاءات -->
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <div class="stat-icon"><i class="fas fa-folder-open"></i></div>
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">إجمالي</div>
+        </div>
+        <div class="stat-card done">
+            <div class="stat-icon"><i class="fas fa-circle-check"></i></div>
+            <div class="stat-num" id="statDone">0</div>
+            <div class="stat-label">تمت</div>
+        </div>
+        <div class="stat-card progress">
+            <div class="stat-icon"><i class="fas fa-spinner"></i></div>
+            <div class="stat-num" id="statProgress">0</div>
+            <div class="stat-label">ساعية</div>
+        </div>
+        <div class="stat-card notstarted">
+            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+            <div class="stat-num" id="statNotStarted">0</div>
+            <div class="stat-label">لم تبدأ</div>
+        </div>
+    </div>
+
+    <!-- أدوات الفلترة -->
+    <div class="toolbar">
+        <div class="search-wrap">
+            <i class="fas fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="ابحث باسم العمل أو وصفه...">
+        </div>
+        <div class="filter-chips">
+            <button class="chip active" data-filter="all">الكل</button>
+            <button class="chip" data-filter="done">تمت</button>
+            <button class="chip" data-filter="progress">ساعية</button>
+            <button class="chip" data-filter="notstarted">لم تبدأ</button>
+        </div>
+    </div>
+
+    <!-- قائمة الأعمال -->
+    <div class="licenses-list" id="licensesList"></div>
+
+    <div class="foot-note">© شركة سكني للمقاولات — نظام متابعة الأعمال التطويرية</div>
+</div>
+
+<script>
+/* ================================================================
+   بيانات الأعمال التطويرية
+   عدّل/أضف/احذف حسب الحاجة
+   ================================================================ */
+const WORKS = [
+    {
+        name: 'تطوير نظام إدارة المشاريع',
+        desc: 'بناء نظام متكامل لإدارة المشاريع الإنشائية ومتابعة المراحل',
+        status: 'progress',
+        icon: 'fa-diagram-project',
+        startDate: '01/12/2026',
+        endDate: '30/06/2027',
+        progress: 45
+    },
+    {
+        name: 'تحديث الموقع الإلكتروني',
+        desc: 'إعادة تصميم الموقع الإلكتروني وتحديث الهوية الرقمية',
+        status: 'done',
+        icon: 'fa-globe',
+        startDate: '01/12/2026',
+        endDate: '28/02/2027',
+        progress: 100
+    },
+    {
+        name: 'تطبيق الجوال',
+        desc: 'تطوير تطبيق جوال للعملاء لمتابعة المشاريع والخدمات',
+        status: 'notstarted',
+        icon: 'fa-mobile-screen',
+        startDate: '01/03/2027',
+        endDate: '31/08/2027',
+        progress: 0
+    },
+    {
+        name: 'نظام الموارد البشرية',
+        desc: 'تطوير نظام إدارة الموارد البشرية والرواتب',
+        status: 'progress',
+        icon: 'fa-users-gear',
+        startDate: '15/12/2026',
+        endDate: '15/05/2027',
+        progress: 30
+    },
+    {
+        name: 'منصة المستخلصات الإلكترونية',
+        desc: 'أتمتة دورة المستخلصات والمطالبات المالية',
+        status: 'notstarted',
+        icon: 'fa-file-invoice-dollar',
+        startDate: '01/04/2027',
+        endDate: '30/09/2027',
+        progress: 0
+    },
+    {
+        name: 'نظام إدارة المخزون',
+        desc: 'بناء نظام لمتابعة المخزون والمشتريات في المستودعات',
+        status: 'done',
+        icon: 'fa-boxes-stacked',
+        startDate: '01/12/2026',
+        endDate: '31/03/2027',
+        progress: 100
+    },
+    {
+        name: 'لوحة المؤشرات الإدارية',
+        desc: 'إنشاء لوحة معلومات تنفيذية لمتابعة مؤشرات الأداء',
+        status: 'progress',
+        icon: 'fa-chart-line',
+        startDate: '01/01/2027',
+        endDate: '30/06/2027',
+        progress: 60
+    },
+    {
+        name: 'نظام إدارة العقود',
+        desc: 'تطوير نظام لمتابعة العقود والالتزامات التعاقدية',
+        status: 'notstarted',
+        icon: 'fa-file-contract',
+        startDate: '01/05/2027',
+        endDate: '31/10/2027',
+        progress: 0
+    }
+];
+
+/* ================================================================
+   أدوات مساعدة
+   ================================================================ */
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"]/g, m =>
+        m === '&' ? '&amp;' : m === '<' ? '&lt;' : m === '>' ? '&gt;' : '&quot;'
+    );
+}
+
+// تحويل dd/mm/yyyy إلى Date
+function parseDate(str) {
+    const parts = String(str).split('/').map(Number);
+    if (parts.length !== 3) return null;
+    return new Date(parts[2], parts[1] - 1, parts[0]);
+}
+
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function formatDateAr(d) {
+    return `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function statusLabel(status) {
+    if (status === 'done') return 'تمت';
+    if (status === 'progress') return 'ساعية';
+    return 'لم تبدأ';
+}
+
+/* ================================================================
+   الحالة
+   ================================================================ */
+let currentFilter = 'all';
+let currentSearch = '';
+
+/* ================================================================
+   رسم الإحصاءات
+   ================================================================ */
+function renderStats() {
+    let done = 0, progress = 0, notstarted = 0;
+    WORKS.forEach(w => {
+        if (w.status === 'done') done++;
+        else if (w.status === 'progress') progress++;
+        else notstarted++;
+    });
+    document.getElementById('statTotal').textContent = WORKS.length;
+    document.getElementById('statDone').textContent = done;
+    document.getElementById('statProgress').textContent = progress;
+    document.getElementById('statNotStarted').textContent = notstarted;
+}
+
+/* ================================================================
+   رسم البطاقات
+   ================================================================ */
+function renderList() {
+    const container = document.getElementById('licensesList');
+
+    const filtered = WORKS.filter(w => {
+        if (currentFilter !== 'all' && w.status !== currentFilter) return false;
+        if (currentSearch) {
+            const q = currentSearch.trim().toLowerCase();
+            const hay = (w.name + ' ' + w.desc).toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-folder-open"></i>
+                <div class="es-title">لا توجد نتائج مطابقة</div>
+                <div class="es-sub">جرّب تغيير الفلتر أو كلمة البحث</div>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = filtered.map((w, idx) => {
+        const status = w.status;
+        const progress = Math.min(100, Math.max(0, Number(w.progress) || 0));
+        const startObj = parseDate(w.startDate);
+        const endObj = parseDate(w.endDate);
+        const startAr = startObj ? formatDateAr(startObj) : w.startDate;
+        const endAr = endObj ? formatDateAr(endObj) : w.endDate;
+
+        return `
+            <div class="license-card status-${status}" style="animation-delay:${idx * 0.04}s">
+                <div class="lc-head">
+                    <div class="lc-title-wrap">
+                        <div class="lc-icon"><i class="fas ${escapeHtml(w.icon)}"></i></div>
+                        <div>
+                            <div class="lc-name">${escapeHtml(w.name)}</div>
+                            <div class="lc-desc">${escapeHtml(w.desc)}</div>
+                        </div>
+                    </div>
+                    <div class="lc-badge">${statusLabel(status)}</div>
+                </div>
+
+                <div class="lc-bottom">
+                    <div class="lc-dates">
+                        <div class="lc-date-item">
+                            <i class="fas fa-calendar-plus"></i>
+                            البدء: <b>${escapeHtml(startAr)}</b>
+                        </div>
+                        <div class="lc-date-item">
+                            <i class="fas fa-calendar-check"></i>
+                            الانتهاء: <b>${escapeHtml(endAr)}</b>
+                        </div>
+                    </div>
+
+                    <div class="lc-progress">
+                        <div class="prg-track">
+                            <div class="prg-fill" style="width:${progress}%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+/* ================================================================
+   الأحداث
+   ================================================================ */
+function bindEvents() {
+    document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentFilter = chip.dataset.filter;
+            renderList();
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+        currentSearch = e.target.value;
+        renderList();
+    });
+}
+
+/* ================================================================
+   الإقلاع
+   ================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+    renderStats();
+    renderList();
+    bindEvents();
+});
+</script>
+</body>
+</html>

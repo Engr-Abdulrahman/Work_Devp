@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>متابعة الأعمال التطويرية</title>
+<title>متابعة الأعمال التطويرية — شركة سكني للمقاولات</title>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 350 400'%3E%3Crect width='350' height='400' fill='%23070a12' rx='30'/%3E%3Cpath d='M70 260 L118 230 L118 340 L70 340 Z' fill='%23ffffff'/%3E%3Cpath d='M132 90 L170 66 L208 90 L208 130 L182 114 L182 340 L154 340 L154 204 L132 218 Z' fill='%23ffffff'/%3E%3Cpath d='M214 160 L262 190 L262 246 L236 228 L236 340 L214 340 Z' fill='%23ffffff'/%3E%3Cpath d='M274 248 L292 266 L292 340 L274 340 Z' fill='%23ffffff'/%3E%3C/svg%3E">
 
@@ -485,83 +485,31 @@
 </div>
 
 <script>
-/* ================================================================
-   بيانات الأعمال التطويرية
-   صيغة التواريخ: YYYY-MM-DD
-   ================================================================ */
+
+    
 const WORKS = [
+  
+
     {
-        name: 'تطوير نظام إدارة المشاريع',
-        desc: 'بناء نظام متكامل لإدارة المشاريع الإنشائية ومتابعة المراحل',
+        name: 'تطبيق فحص الغرف',
+        desc: 'عبارة عن Check List لفحص حالة الصيانة لكل غرفة من غرف الفندق.',
         status: 'progress',
-        icon: 'fa-diagram-project',
-        startDate: '2026-12-01',
-        endDate: '2027-06-30',
-        progress: 45
+        icon: 'fa-clipboard-check',
+        startDate: '2026-12-07',
+        endDate: 'لم ينتهي',
+        progress: 35
     },
+
     {
-        name: 'تحديث الموقع الإلكتروني',
-        desc: 'إعادة تصميم الموقع الإلكتروني وتحديث الهوية الرقمية',
-        status: 'done',
-        icon: 'fa-globe',
-        startDate: '2026-12-01',
-        endDate: '2027-02-28',
-        progress: 100
-    },
-    {
-        name: 'تطبيق الجوال',
-        desc: 'تطوير تطبيق جوال للعملاء لمتابعة المشاريع والخدمات',
+        name: 'تطبيق ملفات الإيجارات',
+        desc: 'تطبيق مكمل لبرنامج الإيجارات، فكرته إنه يحتوي صورة حديثة من ملفات الإيجارات لكل وحدة سكنية من العمائر، بحيث يسهل التحقق من سجل الإيجارات بدلا من العودة للملفات كل مرة.',
         status: 'notstarted',
-        icon: 'fa-mobile-screen',
-        startDate: '2027-03-01',
-        endDate: '2027-08-31',
+        icon: 'fa-folder-tree',
+        startDate: 'لم يبدأ',
+        endDate: 'لم يبدأ',
         progress: 0
     },
-    {
-        name: 'نظام الموارد البشرية',
-        desc: 'تطوير نظام إدارة الموارد البشرية والرواتب',
-        status: 'progress',
-        icon: 'fa-users-gear',
-        startDate: '2026-12-15',
-        endDate: '2027-05-15',
-        progress: 30
-    },
-    {
-        name: 'منصة المستخلصات الإلكترونية',
-        desc: 'أتمتة دورة المستخلصات والمطالبات المالية',
-        status: 'notstarted',
-        icon: 'fa-file-invoice-dollar',
-        startDate: '2027-04-01',
-        endDate: '2027-09-30',
-        progress: 0
-    },
-    {
-        name: 'نظام إدارة المخزون',
-        desc: 'بناء نظام لمتابعة المخزون والمشتريات في المستودعات',
-        status: 'done',
-        icon: 'fa-boxes-stacked',
-        startDate: '2026-12-01',
-        endDate: '2027-03-31',
-        progress: 100
-    },
-    {
-        name: 'لوحة المؤشرات الإدارية',
-        desc: 'إنشاء لوحة معلومات تنفيذية لمتابعة مؤشرات الأداء',
-        status: 'progress',
-        icon: 'fa-chart-line',
-        startDate: '2027-01-01',
-        endDate: '2027-06-30',
-        progress: 60
-    },
-    {
-        name: 'نظام إدارة العقود',
-        desc: 'تطوير نظام لمتابعة العقود والالتزامات التعاقدية',
-        status: 'notstarted',
-        icon: 'fa-file-contract',
-        startDate: '2027-05-01',
-        endDate: '2027-10-31',
-        progress: 0
-    }
+    
 ];
 
 /* ================================================================
@@ -574,17 +522,25 @@ function escapeHtml(str) {
     );
 }
 
-// تحويل YYYY-MM-DD إلى Date
+// تحويل YYYY-MM-DD إلى Date، وإرجاع null إن لم يكن التاريخ صالحاً
 function parseDate(str) {
-    const parts = String(str).split('-').map(Number);
-    if (parts.length !== 3) return null;
-    return new Date(parts[0], parts[1] - 1, parts[2]);
+    if (!str) return null;
+    const parts = String(str).trim().split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    const d = new Date(parts[0], parts[1] - 1, parts[2]);
+    return isNaN(d.getTime()) ? null : d;
 }
 
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 
 function formatDateAr(d) {
     return `${d.getDate()} ${AR_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+// إذا كان التاريخ نصاً عربياً أو غير صالح يُعرض كما هو
+function displayDate(str) {
+    const d = parseDate(str);
+    return d ? formatDateAr(d) : str;
 }
 
 function statusLabel(status) {
@@ -639,10 +595,8 @@ function renderList() {
     container.innerHTML = filtered.map(w => {
         const status = w.status;
         const progress = Math.min(100, Math.max(0, Number(w.progress) || 0));
-        const startObj = parseDate(w.startDate);
-        const endObj = parseDate(w.endDate);
-        const startAr = startObj ? formatDateAr(startObj) : w.startDate;
-        const endAr = endObj ? formatDateAr(endObj) : w.endDate;
+        const startAr = displayDate(w.startDate);
+        const endAr = displayDate(w.endDate);
 
         return `
             <div class="license-card status-${status}">

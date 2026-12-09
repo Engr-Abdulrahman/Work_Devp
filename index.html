@@ -304,11 +304,13 @@
         color: var(--text);
         line-height: 1.4;
     }
+    
     .license-card .lc-desc {
-        font-size: 12.5px;
-        color: var(--text-faint);
-        margin-top: 3px;
-        line-height: 1.5;
+        font-size: 14px;
+        color: #6ee7b7;
+        margin-top: 4px;
+        line-height: 1.65;
+        text-align: right;
     }
 
     .license-card .lc-badge {
@@ -400,7 +402,12 @@
         .stat-card .stat-num { font-size: 22px; }
         .app-header .brand .brand-text { font-size: 15px; }
         .license-card { padding: 13px; border-radius: 14px; }
-        .license-card .lc-name { font-size: 15px; }
+        
+        .license-card .lc-desc {
+    text-align: justify;
+    text-justify: inter-word;
+    font-size: 14px;
+}
         .filter-chips { width: 100%; }
         .chip { flex: 1; text-align: center; padding: 9px 6px; font-size: 12px; }
     }

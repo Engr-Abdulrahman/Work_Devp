@@ -304,14 +304,17 @@
         color: var(--text);
         line-height: 1.4;
     }
-    
+
+    /* ===== وصف العمل: يأخذ لون حالة البطاقة بدرجة أفتح ===== */
     .license-card .lc-desc {
         font-size: 14px;
-        color: #6ee7b7;
         margin-top: 4px;
         line-height: 1.65;
         text-align: right;
     }
+    .license-card.status-done .lc-desc { color: #a7f3d0; }        /* أخضر فاتح */
+    .license-card.status-progress .lc-desc { color: #fde68a; }    /* أصفر فاتح */
+    .license-card.status-notstarted .lc-desc { color: #fecaca; }  /* أحمر فاتح */
 
     .license-card .lc-badge {
         flex-shrink: 0;
@@ -402,12 +405,12 @@
         .stat-card .stat-num { font-size: 22px; }
         .app-header .brand .brand-text { font-size: 15px; }
         .license-card { padding: 13px; border-radius: 14px; }
-        
+
         .license-card .lc-desc {
-    text-align: justify;
-    text-justify: inter-word;
-    font-size: 14px;
-}
+            text-align: justify;
+            text-justify: inter-word;
+            font-size: 14px;
+        }
         .filter-chips { width: 100%; }
         .chip { flex: 1; text-align: center; padding: 9px 6px; font-size: 12px; }
     }
@@ -493,9 +496,7 @@
 
 <script>
 
-    
 const WORKS = [
-
 
         {
         name: 'برنامج الإيجارات المتراكمة',
@@ -507,7 +508,6 @@ const WORKS = [
         progress: 20
         },
 
-    
         {
         name: 'تطبيق مخالفات البلدية [1]',
         desc: 'صفحة مخالفات البلدية المسجلة على حساب شركة سكني في منصة بلدي، كانت الصفحة القديمة تهتم بطلبات تقديم الاعتراض للمخالفات الحديثة، أما هذه الصفحة ففيها حالة كل المخالفات في منصة بلدي.',
@@ -517,7 +517,7 @@ const WORKS = [
         endDate: '2026-12-10',
         progress: 100
         },
-    
+
         {
         name: 'تطبيق مخالفات البلدية [2]',
         desc: 'صفحة مخالفات البلدية المسجلة على حساب م. حسين في منصة بلدي.',
@@ -527,7 +527,7 @@ const WORKS = [
         endDate: '2026-12-09',
         progress: 100
     },
-    
+
     {
         name: 'تطبيق متابعة فحص الغرف',
         desc: 'عبارة عن Check List لفحص حالة الصيانة لكل غرفة من غرف الفندق.',
@@ -547,7 +547,7 @@ const WORKS = [
         endDate: 'لم يبدأ',
         progress: 0
     },
-    
+
 ];
 
 /* ================================================================
